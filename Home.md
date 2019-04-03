@@ -1,4 +1,9 @@
-# Welcome to the Genome_Analysis wiki!
+# Welcome to the Genome_Analysis wiki! 
+#### A Repository for an Alternative Pipeline as used in _RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum*_
+
+
+<br/>
+<br/>
 
 ### The following schemas contain the workflow of analysis of E.faecium sequencing data to look at the fitness determinants of VRE growth in human serum 
 
@@ -8,12 +13,22 @@
 _fig.1 Initial steps part 1_
 _Steps continue in fig.2 from the SAMtools box in the lower right hand corner_
 
-
+<br/>
+<br/>
 
 ![Genome sequencing, assembly, and bioinformatic analysis](https://user-images.githubusercontent.com/47102761/55507351-c512d500-5657-11e9-8754-abc0c153e70a.jpeg)
 _fig.2 Continuation of genome analysis_
 _This schema continues from fig.1 _
 
+<br/>
+<br/>
 
 ![Tn-seq data analysis (2)](https://user-images.githubusercontent.com/47102761/55508449-3784b480-565a-11e9-8452-7a73cdfaf3a4.jpeg)
 _fig.3 RNA-Seq analysis and optional tn-seq analysis_
+
+<br/>
+<br/>
+
+*Xinglin Zhang, Vincent de Maat , Ana M. Guzmán Prieto , Tomasz K. Prajsnar , Jumamurat R.
+Bayjanov, Mark de Been , Malbert R. C. Rogers , Marc J. M. Bonten , Stéphane Mesnage , Rob J. L.
+Willems and Willem van Schaik
