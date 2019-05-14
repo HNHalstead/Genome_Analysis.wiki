@@ -9,16 +9,16 @@
 
 ###### Yellow items are done before 12/04/2019, green items are done before 25/04/2019, and blue items are done before 07/05/2019. White are optional genome sequence read pathways while pink are additional transposon analysis steps. Optional items will be done if there is time remaining for further analysis
 
-![Required though assem eval (3)](https://user-images.githubusercontent.com/47102761/55507078-3605bd00-5657-11e9-93b8-dd75fc43485c.jpeg)
+![image](https://user-images.githubusercontent.com/47102761/57403508-26d7d900-71da-11e9-8327-5ecc036a4672.png)
 _fig.1 Initial steps part 1_
-_Steps continue in fig.2 from the SAMtools box in the lower right hand corner_
+_Genome assembly and annotation_
 
 <br/>
 <br/>
 
-![Genome sequencing, assembly, and bioinformatic analysis](https://user-images.githubusercontent.com/47102761/55507351-c512d500-5657-11e9-8754-abc0c153e70a.jpeg)
+![image](https://user-images.githubusercontent.com/47102761/57404134-8edaef00-71db-11e9-9a5e-cf486a4eff04.png)
 _fig.2 Continuation of genome analysis_
-_This schema continues from fig.1 _
+_This schema continues from fig.1 so show steps with RNA_
 
 <br/>
 <br/>
