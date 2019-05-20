@@ -1,5 +1,6 @@
 # Methods, Interpretations, and Results
 ##### _More details on running the code listed in steps below can be found in the README.md file contained within each folder_
+
 <br>
 <br>
 
@@ -15,8 +16,8 @@
   5.1 Using _Prokka_ for structural and functional annotation  
   5.2 Synteny comparison Using _Artemis ACT_  
 6. RNA Mapping:  
-  6.1 For serum RNA using BWA-MEM  
-  6.2 For BH RNA using BWA-MEM  
+  6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools 
+  6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools 
 7. Counting RNA reads:  
   7.1 Converting _.gbk_ to _.gtf_ with _gbk2gtf.py_  
   7.2 Counting serum RNA reads using _HTseq-count_  
@@ -84,49 +85,123 @@ To have the most accurate data, results were "trimmed" out that fell below the t
 ```
 trimmomatic PE -phred33 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz E745-1.L500_SZAXPI015146-56_2_clean.fq.gz E745-1.L500_SZAXPI015146-56_clean_trim_f_paired.fq.gz E745-1.L500_SZAXPI015146-56_clean_trim_f_unpaired.fq.gz E745-1.L500_SZAXPI015146-56_clean_trim_r_paired.fq.gz E745-1.L500_SZAXPI015146-56_clean_trim_r_unpaired.fq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:27 MINLEN:36
 ```
+
 <br>
 <br> 
 
 ## 4. Mapping Illumina reads to Pac-Bio Assembly:  
-After the Illumina reads were pre-processed, they were ready to be mapped to the Pac-Bio assembly
+After the Illumina reads were pre-processed, they were ready to be mapped to the Pac-Bio assembly.
+
+<br>
 
 #### 4.1 Using _BWA-MEM_ to map   
 BWA-MEM was used to map the Illumina reads to the Pac-Bio reads.
-<br> 
+
+<br>
+
+##### Settings for BWA-MEM Genome alignment
+###### First the fasta contigs are indexed to create a collection of files that will be used to create the alignment by BWA. The -M flag is used to reinforce the idea that longer hits are prioritized in the alignment.
+```
+bwa index -p efaecium_illum_pac_map efaecium_canu_pac.contigs.fasta
+bwa mem -M efaecium_canu_pac.contigs.fasta E745-1.L500_SZAXPI015146-56_clean_trim_f_paired.fq.gz E745-1.L500_SZAXPI015146-56_clean_trim_r_paired.fq.gz > aln-illumina_to_pac.sam
+```
+
+<br>
 
 #### 4.2 Converting _SAM_ files to _BAM_ using _SAMtools_  
-Due to the large size of the BWA-MEM output, a SAM file, it is costly to store and work with the BWA-MEM's output directly. Therefore, SAM files were converted to their binary equivalent, BAM files.
+Due to the large size of the BWA-MEM output, a SAM file, it is costly to store and work with the BWA-MEM's output directly. Therefore, SAM files were converted to their binary equivalent, BAM files. SAMtools sort takes the random order os sequence alignments and corrects them to more accurately reflect the order of the alignments in the genome. SAMtools index takes a sorted file and indexed the genome such that alignments which overlap at specific regions can be more quickly extracted. This is particularly helpful for genome viewers.
+
+
+##### Settings for SAMtools
+###### SAMtools view is the tools that converts the large _.sam_ file to a smaller _.bam_ file. 
+
+```
+samtools view -bS aln-illumina_to_pac.sam > aln-illumina_to_pac.bam
+samtools sort aln-illumina_to_pac.sam > aln-illumina_to_pac.bam
+samtools index aln-illumina_to_pac.bam
+```
 
 <br>
 
 #### 4.3 Creating a combined genome assembly from mapping using _Pilon_ 
-The mapping the Illumina reads to the Pac-Bio reads just says where the Illumina reads should line up. An additional step is needed to correct the gaped Pac-Bio assembly using _Pilon_. 
+The mapping of Illumina reads to the Pac-Bio reads just says where the Illumina reads should line up. An additional step is needed to correct the gaped Pac-Bio assembly using _Pilon_. 
+
+
+##### Settings for Pilon
+###### The default settings for Pilon were already the desired settings such as using paired-end fragments.
+```
+pilon --genome efaecium_canu_pac.contigs.fasta --frags aln-illumina_to_pac.bam --outdir combined_alignment --output combined_alignment
+```
 
 <br>
 <br> 
+
 ## 5. Annotation of the combined assembly:
-To fine genes most relevant to _E. faecium_ in BH versus serum, the genes in the genome must be identified or annotated.
+To find genes most relevant to _E. faecium_ E745 in BH versus serum, the genes in the genome must be identified or annotated.
 
 <br>
     
 #### 5.1 Using _Prokka_ for structural and functional annotation  
 Prokka does both structural and function annotations of prokaryotic genomes.
+
+
+##### Settings for Prokka
+###### Prokka is a convenient tool to use when applicable as is was specifically designed to work for prokaryotic annotations. Therefore in this instance, special settings were not needed as the annotation tools itself was specific to the needs of annotating the _E. faecium_ E745 genome. 
+```
+prokka --outdir prokka_combined_align --prefix e_faecium_combined_align_annot combined_alignment.fasta
+```
+
 <br>
 
 #### 5.2 Synteny comparison Using _Artemis ACT_ 
 To visualize the comparison between the annotated _E. faecium_ E745 genome with the _E. faecium_ reference genome, Artemis ACT was used
+
+##### Settings for Synteny Comparison
+###### First a blast database is made such that the our genome assembly could have a file to compare to. Then a file was made specifically to be viewed in Artemis ACT. The -outfmt flag was used to format the output as tabular, which was formatting option 6. 
+```
+makeblastdb -in e_faecium_ref_seq.fasta -dbtype 'nucl' -out db/ref_db -parse_sequids
+blastn -db e_faecium_ref_seq.fasta -query combined_alignment.fasta -outfmt 6 > e_faecium_vs_ref.act
+```
+###### Artemis Act is run simply by the command "act". The user then controls what is being displayed in the user interface box.
+```
+act
+```
+
 <br>
 <br>
  
 ## 6. RNA Mapping:  
 RNA is mapped to the assembled genome to show what the RNA reads represent (genes)
+
 <br>
 
-#### 6.1 For serum RNA using BWA-MEM 
+#### 6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools
 RNA reads from serum are mapped for the purpose of differential expression analysis in a later step. 
+
+##### Settings for serum RNA using BWA-MEM and SAMtools
+###### The code below was run three times for the three runs of RNA. Although only one run was included below, the settings were the same for the three runs of serum RNA. The file _sbatch_script_6.1_rna_serum_map_bwa.sh_ contains the code to process all 3 runs of serum RNA. 
+Using BWA-MEM, the fasta contigs are indexed to create a collection of files that will be used to create the alignment by BWA. The -M flag is used to reinforce the idea that longer hits are prioritized in the alignment. The output of BWA-MEM, a SAM file, was then piped into SAMtools.
+During file conversion of large SAM files to smaller BAM, default settings were used to sort the alignments within the file by the leftmost coordinates.
+```
+bwa index -p efaecium_rna_serum_map_ERR1797969 /home/hoha8653/GenomeAnalysis/genome_soft/map_illu_pac/combined_alignment/combined_alignment.fasta
+bwa mem -M efaecium_rna_serum_map_ERR1797969 trim_paired_ERR1797969_pass_1.fastq.gz trim_paired_ERR1797969_pass_2.fastq.gz | samtools sort -o output_rna_serum_map_ERR1797969.bam
+```
+
 <br>
-#### 6.2 For BH RNA using BWA-MEM 
+
+####  6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools
 RNA reads from BH are mapped for the purpose of differential expression analysis in a later step.
+
+##### Settings for BH RNA using BWA-MEM and SAMtools
+###### The code below was run three times for the three runs of RNA. Although only one run was included below, the settings were the same for the three runs of BH RNA. The file _sbatch_script_6.1_rna_bh_map_bwa.sh_ contains the code to process all 3 runs of BH RNA. 
+Using BWA-MEM, the fasta contigs are indexed to create a collection of files that will be used to create the alignment by BWA. The -M flag is used to reinforce the idea that longer hits are prioritized in the alignment. The output of BWA-MEM, a SAM file, was then piped into SAMtools.
+During file conversion of large SAM files to smaller BAM, default settings were used to sort the alignments within the file by the leftmost coordinates.
+
+```
+bwa index -p efaecium_rna_bh_map_ERR1797972 /home/hoha8653/GenomeAnalysis/genome_soft/map_illu_pac/combined_alignment/combined_alignment.fasta
+bwa mem -M efaecium_rna_bh_map_ERR1797972 trim_paired_ERR1797972_pass_1.fastq.gz trim_paired_ERR1797972_pass_2.fastq.gz | samtools sort -o output_rna_bh_map_ERR1797972.bam
+```
+
 <br>
 <br>
  
@@ -136,15 +211,27 @@ Counting the the RNA reads shows the significance of different genes.
 <br>
 
 #### 7.1 Converting _.gbk_ to _.gtf_ with _gbk2gtf.py_  
-The .gff files that are often used with HTseq-count was corrupted. However, HTseq-count is able to count RNA reads taken from .gtf files. Therefore the prokka output .gbk files were converted to .gtf files so that they could be used in counting RNA reads
+The .gff files that are often used with HTseq-count was corrupted. However, HTseq-count is able to count RNA reads taken from .gtf files. Therefore the prokka output .gbk files were converted to .gtf files so that they could be used in counting RNA reads.
+
+##### gbk2gtf.py Settings
+###### This script is a simple tool that only converts a .gbk file to a .gtf file so no special settings were used.
+
+```
+cat e_faecium_combined_align_annot.gbk | 7.1_gb2gtf.py > e_faecium_combined_align_annot.gtf
+```
+
 <br>
 
 #### 7.2 Counting serum RNA reads using _HTseq-count_ 
 Counting the RNA reads from serum to create counts for the test group.
+
+
+
 <br>
  
 #### 7.3 Counting BH RNA reads using _HTseq-count_ 
 Counting the RNA reads from serum to create counts for the control group.
+
 <br>
 <br>
 
