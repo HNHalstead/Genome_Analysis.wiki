@@ -213,6 +213,7 @@ Counting the the RNA reads shows the significance of different genes.
 #### 7.1 Converting _.gbk_ to _.gtf_ with _gbk2gtf.py_  
 The .gff files that are often used with HTseq-count was corrupted. However, HTseq-count is able to count RNA reads taken from .gtf files. Therefore the prokka output .gbk files were converted to .gtf files so that they could be used in counting RNA reads.
 
+
 ##### gbk2gtf.py Settings
 ###### This script is a simple tool that only converts a .gbk file to a .gtf file so no special settings were used.
 
@@ -226,18 +227,51 @@ cat e_faecium_combined_align_annot.gbk | 7.1_gb2gtf.py > e_faecium_combined_alig
 Counting the RNA reads from serum to create counts for the test group.
 
 
+##### Settings for HTseq-count with serum RNA reads
+###### The code below was run three times for the three runs of serum RNA. Although only one run was included below, the settings were the same for the three runs of serum RNA. The file _sbatch_script_7.2_rna_serum_htseq_count.sh_ contains the code to process all 3 runs of serum RNA. SAMtools view was used enable BAM files to be directly used by HTseq-count, however HTseq-count still requires this to be specified after the flag --format. The flag --type CDS indicates that HTseq-count is to count the coding sequences.
+
+```
+samtools view output_rna_serum_map_ERR1797969.bam | htseq-count --format bam --type CDS  output_rna_serum_map_ERR1797969.bam /home/hoha8653/GenomeAnalysis/genome_soft/map_illu_pac/combined_alignment/prokka_combined_align/e_faecium_combined_align_annot.gtf > rna_serum_ERR1797969_counts.txt
+```
 
 <br>
  
 #### 7.3 Counting BH RNA reads using _HTseq-count_ 
 Counting the RNA reads from serum to create counts for the control group.
 
+
+##### Settings for HTseq-count with BH RNA reads
+###### The code below was run three times for the three runs of BH RNA. Although only one run was included below, the settings were the same for the three runs of BH RNA. The file _sbatch_script_7.3_rna_bh_htseq_count.sh_ contains the code to process all 3 runs of BH RNA. SAMtools view was used enable BAM files to be directly used by HTseq-count, however HTseq-count still requires this to be specified after the flag --format. The flag --type CDS indicates that HTseq-count is to count the coding sequences.
+
+ 
+```
+samtools view output_rna_bh_map_ERR1797972.bam | htseq-count --format bam --type CDS  output_rna_bh_map_ERR1797972.bam /home/hoha8653/GenomeAnalysis/genome_soft/map_illu_pac/combined_alignment/prokka_combined_align/e_faecium_combined_align_annot.gtf > rna_bh_ERR1797972_counts.txt
+```
+
 <br>
 <br>
 
 
 ## 8. Differential expression using _DEseq2_ 
-DEseq2 does statistical analysis using the gene counts taken from HTseq-count. This is done by setting the RNA taken from BH as the "control" group and setting the RNA taken from serum as the "treatment" group.
+DEseq2 does statistical analysis using the gene counts taken from HTseq-count. 
+
+
+##### Settings for DEseq2
+###### Differential expression was done by setting the RNA taken from BH as the "control" group and setting the RNA taken from serum as the "treatment" group.
+
+```
+directory <- "C:/Users/holly/OneDrive/Documents/GitHub/Genome_Analysis/6_RNA_mapping/output"
+
+#sampleFiles <- grep("count",list.files(directory),value=TRUE)
+
+sampleFiles<-c('rna_bh_ERR1797972_counts.txt', 'rna_bh_ERR1797973_counts.txt', 'rna_bh_ERR1797974_counts.txt', 'rna_serum_ERR1797969_counts.txt', 'rna_serum_ERR1797970_counts.txt', 'rna_serum_ERR1797971_counts.txt')
+sampleCondition<- c('control', 'control', 'control', 't1', 't2', 't3')
+#sampleCondition <- sub("(.*count.txt).*","\\1",sampleFiles)
+sampleTable <- data.frame(sampleName = sampleFiles,
+                          fileName = sampleFiles,
+                          condition = sampleCondition)
+```
+
 
 <br>
 <br>
