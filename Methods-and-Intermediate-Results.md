@@ -323,7 +323,7 @@ samtools view output_rna_bh_map_ERR1797972.bam | htseq-count --format bam --type
 
 
 ## 8. Differential expression using _DEseq2_ 
-DEseq2 does statistical analysis using the gene counts taken from HTseq-count. 
+DEseq2 does statistical analysis using the gene counts taken from HTseq-count. The input data is not yet normalized as DEseq2 normalizes data upon it being read in with DEseq2. Outliers are also removed during the initialization of the data.
 
 
 ##### Settings for DEseq2
