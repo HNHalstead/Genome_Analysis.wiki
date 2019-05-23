@@ -1,4 +1,4 @@
-# Methods, Interpretations, and Results
+# Methods and Intermediate Results
 ##### _More details on running the code listed in steps below can be found in the README.md file contained within each folder_
 
 <br>
@@ -15,7 +15,7 @@
   4.4 QUAST 
 5. Annotation of the combined assembly:    
   5.1 Using _Prokka_ for structural and functional annotation  
-  5.2 Synteny comparison Using _Artemis ACT_  
+  5.2 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 6. RNA Mapping:  
   6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools 
   6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools 
@@ -184,8 +184,8 @@ prokka --outdir prokka_combined_align --prefix e_faecium_combined_align_annot co
 
 <br>
 
-#### 5.2 Synteny comparison Using _Artemis ACT_ 
-To visualize the comparison between the annotated _E. faecium_ E745 genome with the _E. faecium_ reference genome, Artemis ACT was used
+#### 5.2 _Artemis ART_ and _ACT_ used for Visualization and Synteny
+To visualize the comparison between the annotated _E. faecium_ E745 genome with the _E. faecium_ reference genome, Artemis ACT was used. Artemis ART was used to visualize the functional and structural annotations of E. faecium
 
 ##### Settings for Synteny Comparison
 ###### First a blast database is made such that the our genome assembly could have a file to compare to. Then a file was made specifically to be viewed in Artemis ACT. The -outfmt flag was used to format the output as tabular, which was formatting option 6 (Carver, 2015). 
@@ -198,6 +198,25 @@ blastn -db e_faecium_ref_seq.fasta -query combined_alignment.fasta -outfmt 6 > e
 act
 ```
 
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58253407-b0ee7880-7d68-11e9-9e3b-d99cae588a22.png)
+###### This image is zoomed far out to show the general result of synteny comparison between the alignment done as processed in the experiment vs the reference genome for _E. faecium_. The red regions represent areas of similarity between the genomes where the sequences are present in the same orientation. The blue regions are representative of inversions between the sequences.
+
+<br>
+
+##### Settings for Functional and Structural Visualization from Prokka Using Artemis Art
+###### Artemis Act is run simply by the command "art". The user then controls what is being displayed in the user interface box (Carver, 2015). 
+
+
+```
+art
+```
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58254197-80a7d980-7d6a-11e9-87b0-ea6269195028.png)
+###### Visualization of the structural and functional annotation by prokka. 
 <br>
 <br>
  
