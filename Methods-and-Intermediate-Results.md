@@ -334,13 +334,14 @@ sampleTable <- data.frame(sampleName = sampleFiles,
 ```
 ###### First a data frame was created in the format required by DEseq2. The BH RNA count files were set as the "control" files and the serum are considered the treatment.
 <br>
+
 ```
 ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable,
                                        directory = directory,
                                        design= ~ condition)
 ```
 
-##### The data was then read in as a DESeq dataset (dds) from a HTseq-Count file.
+###### The data was then read in as a DESeq dataset (dds) from a HTseq-Count file.
 
 <br>
 
