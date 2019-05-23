@@ -185,16 +185,8 @@ prokka --outdir prokka_combined_align --prefix e_faecium_combined_align_annot co
 
 <br>
 
-#### 5.2 Using _eggNog-Mapper_ for functional annotation
-An additional annotator was used to create an input file for a pathway mapper.
 
-##### Settings for eggNog-Mapper
-###### The web-tool was used according to the settings below.
-![image](https://user-images.githubusercontent.com/47102761/58257611-82c16680-7d71-11e9-953e-d6e5189aa9f2.png)
-
-
-
-#### 5.3 _Artemis ART_ and _ACT_ used for Visualization and Synteny
+#### 5.2 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 To visualize the comparison between the annotated _E. faecium_ E745 genome with the _E. faecium_ reference genome, Artemis ACT was used. Artemis ART was used to visualize the functional and structural annotations of E. faecium
 
 ##### Settings for Synteny Comparison
@@ -229,7 +221,25 @@ art
 ###### Visualization of the structural and functional annotation by prokka. 
 <br>
 <br>
- 
+#### 5.3 Using _eggNog-Mapper_ for functional annotation
+An additional annotator was used to create an input file for a pathway mapper.
+
+##### Settings for eggNog-Mapper
+###### The web-tool was used according to the settings below.
+![image](https://user-images.githubusercontent.com/47102761/58257611-82c16680-7d71-11e9-953e-d6e5189aa9f2.png)
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58274191-a5b04280-7d92-11e9-9026-5b0bd96859de.png)
+eggNog-Mapper output gene names, likely functions, e-scores, kegg numbers, etc.
+
+<br>
+##### Results of this will be discussed further in the _Results and Discussion_ page.
+
+<br>
+<br>
+
 ## 6. RNA Mapping:  
 RNA is mapped to the assembled genome to show what the RNA reads represent, genes.
 
