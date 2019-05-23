@@ -15,7 +15,8 @@
   4.4 QUAST 
 5. Annotation of the combined assembly:    
   5.1 Using _Prokka_ for structural and functional annotation  
-  5.2 _Artemis ART_ and _ACT_ used for Visualization and Synteny
+  5.2 Using _eggNog-Mapper_ for functional annotation
+  5.3 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 6. RNA Mapping:  
   6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools 
   6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools 
@@ -184,7 +185,16 @@ prokka --outdir prokka_combined_align --prefix e_faecium_combined_align_annot co
 
 <br>
 
-#### 5.2 _Artemis ART_ and _ACT_ used for Visualization and Synteny
+#### 5.2 Using _eggNog-Mapper_ for functional annotation
+An additional annotator was used to create an input file for a pathway mapper.
+
+##### Settings for eggNog-Mapper
+###### The web-tool was used according to the settings below.
+![image](https://user-images.githubusercontent.com/47102761/58257611-82c16680-7d71-11e9-953e-d6e5189aa9f2.png)
+
+
+
+#### 5.3 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 To visualize the comparison between the annotated _E. faecium_ E745 genome with the _E. faecium_ reference genome, Artemis ACT was used. Artemis ART was used to visualize the functional and structural annotations of E. faecium
 
 ##### Settings for Synteny Comparison
@@ -308,6 +318,7 @@ DEseq2 does statistical analysis using the gene counts taken from HTseq-count.
 
 ##### Settings for DEseq2
 ###### Differential expression was done by setting the RNA taken from BH as the "control" group and setting the RNA taken from serum as the "treatment" group in DEseq2 (Love, 2014).
+ 
 
 ```
 directory <- "C:/Users/holly/OneDrive/Documents/GitHub/Genome_Analysis/6_RNA_mapping/output"
@@ -321,6 +332,24 @@ sampleTable <- data.frame(sampleName = sampleFiles,
                           fileName = sampleFiles,
                           condition = sampleCondition)
 ```
+###### First a data frame was created in the format required by DEseq2. The BH RNA count files were set as the "control" files and the serum are considered the treatment.
+<br>
+```
+ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable,
+                                       directory = directory,
+                                       design= ~ condition)
+```
+
+##### The data was then read in as a DESeq dataset (dds) from a HTseq-Count file.
+
+<br>
+
+```   
+dds<-DESeq(ddsHTSeq)
+keep <- rowSums(counts(dds)) >= 10
+dds <- dds[keep,]
+```
+###### The data set was reduced to just genes with counts of 10 or greater as less would make it harder to interpret fold changes as being significant.
 
 <br>
 
