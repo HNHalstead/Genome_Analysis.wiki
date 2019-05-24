@@ -1,5 +1,5 @@
-# Methods and Intermediate Results
-##### _More details on running the code listed in steps below can be found in the README.md file contained within each folder_
+
+### _*More details on running the code listed in steps below can be found in the README.md file contained within each folder_
 
 <br>
 <br>
