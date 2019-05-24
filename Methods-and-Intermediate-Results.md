@@ -19,11 +19,11 @@
   5.3 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 6. RNA Mapping:  
   6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools 
-  6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools 
+  6.2 For BHI RNA using BWA-MEM and converted to to BAM using SAMtools 
 7. Counting RNA reads:  
   7.1 Converting _.gbk_ to _.gtf_ with _gbk2gtf.py_  
   7.2 Counting serum RNA reads using _HTseq-count_  
-  7.3 Counting BH RNA reads using _HTseq-count_  
+  7.3 Counting BHI RNA reads using _HTseq-count_  
 8. Differential expression using _DEseq2_ 
 
 <br>
@@ -169,7 +169,7 @@ python quast.py e_faecium_ref_seq.fasta -r combined_alignment.fasta -o quast_res
 <br> 
 
 ## 5. Annotation of the combined assembly:
-To find genes most relevant to _E. faecium_ E745 in BH versus serum, the genes in the genome must be identified or annotated.
+To find genes most relevant to _E. faecium_ E745 in BHI versus serum, the genes in the genome must be identified or annotated.
 
 <br>
     
@@ -259,11 +259,11 @@ bwa mem -M efaecium_rna_serum_map_ERR1797969 trim_paired_ERR1797969_pass_1.fastq
 
 <br>
 
-####  6.2 For BH RNA using BWA-MEM and converted to to BAM using SAMtools
-RNA reads from BH are mapped for the purpose of differential expression analysis in a later step.
+####  6.2 For BHIRNA using BWA-MEM and converted to to BAM using SAMtools
+RNA reads from BHI are mapped for the purpose of differential expression analysis in a later step.
 
-##### Settings for BH RNA using BWA-MEM and SAMtools
-###### The code below was run three times for the three runs of RNA. Although only one run was included below, the settings were the same for the three runs of BH RNA. The file _sbatch_script_6.1_rna_bh_map_bwa.sh_ contains the code to process all 3 runs of BH RNA. 
+##### Settings for BHI RNA using BWA-MEM and SAMtools
+###### The code below was run three times for the three runs of RNA. Although only one run was included below, the settings were the same for the three runs of BHI RNA. The file _sbatch_script_6.1_rna_bh_map_bwa.sh_ contains the code to process all 3 runs of BHI RNA. 
 Using BWA-MEM, the fasta contigs are indexed to create a collection of files that will be used to create the alignment by BWA. The -M flag is used to reinforce the idea that longer hits are prioritized in the alignment. The output of BWA-MEM, a SAM file, was then piped into SAMtools.
 During file conversion of large SAM files to smaller BAM, default settings were used to sort the alignments within the file by the leftmost coordinates (Li H, 2009).
 
@@ -306,12 +306,12 @@ samtools view output_rna_serum_map_ERR1797969.bam | htseq-count --format bam --t
 
 <br>
  
-#### 7.3 Counting BH RNA reads using _HTseq-count_ 
+#### 7.3 Counting BHI RNA reads using _HTseq-count_ 
 Counting the RNA reads from serum to create counts for the control group.
 
 
-##### Settings for HTseq-count with BH RNA reads
-###### The code below was run three times for the three runs of BH RNA. Although only one run was included below, the settings were the same for the three runs of BH RNA. The file _sbatch_script_7.3_rna_bh_htseq_count.sh_ contains the code to process all 3 runs of BH RNA. SAMtools view was used enable BAM files to be directly used by HTseq-count, however HTseq-count still requires this to be specified after the flag --format. The flag --type CDS indicates that HTseq-count is to count the coding sequences (Pyl, 2015).
+##### Settings for HTseq-count with BHI RNA reads
+###### The code below was run three times for the three runs of BHI RNA. Although only one run was included below, the settings were the same for the three runs of BHI RNA. The file _sbatch_script_7.3_rna_bh_htseq_count.sh_ contains the code to process all 3 runs of BHI RNA. SAMtools view was used enable BAM files to be directly used by HTseq-count, however HTseq-count still requires this to be specified after the flag --format. The flag --type CDS indicates that HTseq-count is to count the coding sequences (Pyl, 2015).
 
  
 ```
@@ -327,7 +327,7 @@ DEseq2 does statistical analysis using the gene counts taken from HTseq-count. T
 
 
 ##### Settings for DEseq2
-###### Differential expression was done by setting the RNA taken from BH as the "control" group and setting the RNA taken from serum as the "treatment" group in DEseq2 (Love, 2014).
+###### Differential expression was done by setting the RNA taken from BHI as the "control" group and setting the RNA taken from serum as the "treatment" group in DEseq2 (Love, 2014).
  
 
 ```
@@ -342,7 +342,7 @@ sampleTable <- data.frame(sampleName = sampleFiles,
                           fileName = sampleFiles,
                           condition = sampleCondition)
 ```
-###### First a data frame was created in the format required by DEseq2. The BH RNA count files were set as the "control" files and the serum are considered the treatment.
+###### First a data frame was created in the format required by DEseq2. The BHI RNA count files were set as the "control" files and the serum are considered the treatment.
 <br>
 
 ```
