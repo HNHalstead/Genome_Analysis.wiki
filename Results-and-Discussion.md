@@ -14,6 +14,90 @@ adjusted p-value shows the significance of change between two genes while taking
 
 ```
 resLFC1 <- lfcShrink(dds, coef="condition_t1_vs_control", type="apeglm")
+resLFC2 <- lfcShrink(dds, coef="condition_t2_vs_control", type="apeglm")
+resLFC3 <- lfcShrink(dds, coef="condition_t3_vs_control", type="apeglm")
 ```
-resLFC1 will give a result table of log fold changes (LFC) of T(treatment) over C (control). Here a positive LFC means T has higher counts than C. A negative LFC means T has lower counts than C.  
+The data frames were made into a generalized linear modedl.
+<br>
+<br>
+
+```
+res1Ordered <- res1[order(res1$padj),]
+res2Ordered <- res2[order(res2$padj),]
+res3Ordered <- res3[order(res3$padj),]
+
+resLFC1Ordered <- resLFC1[order(resLFC1$padj),]
+resLFC2Ordered <- resLFC2[order(resLFC2$padj),]
+resLFC3Ordered <- resLFC3[order(resLFC3$padj),]
+```
+Results were ordered by adjusted p-value.
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58327262-6a178600-7e2f-11e9-95e4-17174efda3a9.png)  
+
+Part of the resulting table from resLFC1 showing the results of comparing T1 to control. resLFC1 will give a result table of log fold changes (LFC) of T(treatment) over C (control). Here a positive LFC means T has higher counts than C. A negative LFC means T has lower counts than C. 
+
+<br>
+<br>
+
+## MA Plots   
+
+The dots in red in the following plots have p values that are less than or equal to 0.05.   
+
+<br>
+<br>  
+
+#### MA plot of Human Serum RNA sequence run ERR1797969 (treatment group) vs BHI RNA sequence runs ERR1797972, ERR1797973, and ERR1797974 (control).  
+
+```
+plotMA(resLFC1, ylim = c(-6, 6))
+```
+
 ![image](https://user-images.githubusercontent.com/47102761/58279097-c9c55100-7d9d-11e9-8360-fe14b70af1e2.png)
+
+<br>
+<br>
+
+#### MA plot of Human Serum RNA sequence run ERR1797970 (treatment group) vs BHI RNA sequence runs ERR1797972, ERR1797973, and ERR1797974 (control).  
+
+```
+plotMA(resLFC2, ylim = c(-6, 6))
+```
+
+![image](https://user-images.githubusercontent.com/47102761/58328941-afd64d80-7e33-11e9-8fce-e98405e0050d.png)   
+
+<br>
+<br>
+
+ #### MA plot of Human Serum RNA sequence run ERR1797971 (treatment group) vs BHI RNA sequence runs ERR1797972, ERR1797973, and ERR1797974 (control).
+
+```
+plotMA(resLFC3, ylim = c(-6, 6))
+```
+
+![image](https://user-images.githubusercontent.com/47102761/58328848-67b72b00-7e33-11e9-80e1-3340dcdf34ca.png)  
+
+<br>
+
+#### The overall result of the plots is very similar. More of the genes that were deemed significant by their p-value also had larger normalized mean counts and also had a larger log fold change in read counts when compared to the sequences that came from BHI RNA. While the shape of the data in the graphs shows the runs to be quite similar, there are still noticeable differences between runs.
+
+<br>
+<br>
+
+## PCA Plot
+The PCA plot shows what percentage of variance within data can be explained by a principle component.
+
+<br>
+
+```   
+pca <- rlogTransformation(dds, blind=TRUE)
+plotPCA(pca)
+```   
+
+![image](https://user-images.githubusercontent.com/47102761/58329620-49eac580-7e35-11e9-9c55-faff871eb0ee.png)  
+The X axis shows the principle component that is responsible for the most variance in the data. The split from the points and on the left of the graph are between the control group which was made up of BHI RNA reads and the treatment group which was made up of human serum RNA reads.  
+
+The second principle component, or cause of variation is along the y access. The reads then show variance between reads, which could have been caused by several factors such as different quality reads, unnoticed changes in conditions, etc. The control group shows more variation than the treatment group. This makes sense as the control group was group was grown in enriched conditions while the treatment group was grown in more restrictive conditions. Having more restrictive conditions means that there are less options for nutrient intake so that organisms grown in those conditions are more likely to express the same genes than those grown in an enriched environment. Those grown in an enriched environment do not have to undergo the same selective and environmental pressures to express the same set of genes.
+ 
