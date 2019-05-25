@@ -126,16 +126,22 @@ VCF files have the followinginf format below a header : #CHROM, POS, ID, REF, AL
 <br>
 
 ## Expression Analysis(DESeq2) Questions To think about:
-- ### If your expression results differ from those in the published article, why could it be?
-There are so many reasons for why this could be, but in a nutshell results could differ due to different flags and settings used during steps that deal with RNA. An example would be if the author set a different base level for quality than used in this demonstration. The authors did not include this information in their publishing.
+  - ### If your expression results differ from those in the published article, why could it be?
+There are so many reasons for why this could be, but in a nutshell results could differ due to different flags and settings used during steps that deal with RNA. An example would be if the author set a different base level for quality than used in this demonstration. The authors did not include this information in their publishing.  
 
-- ### How do the different samples and replicates cluster together?
+  - ### How do the different samples and replicates cluster together?
+For paper I was the RNA from _E. faecium_ that was grown in BHI was clustered together and the RNA from the _E. faecium that was grown in human serum was clustered together. This makes sense as BHI is an enriched medium while the human serum is more restrictive. Having more restrictive conditions means that there are less options for nutrient intake so that organisms grown in those conditions are more likely to express the same genes than those grown in an enriched environment. Those grown in an enriched environment do not have to undergo the same selective and environmental pressures to express the same set of genes.  
 
-- ### What effect and implications has the p-value selection in the expression results?
+  - ### What effect and implications has the p-value selection in the expression results?  
+  The p-value shouldn't be used as much as the q-value, or adjusted p-value (see the next question). However the adjusted p-value plays an important role when looking at expression results as those deemed significant by it are the genes that are looked further into while the rest are usually ignored. This means that the adjusted p-value is responsible for giving accurate results results, false positives, and false negatives. The adjusting the alpha level determines what the cut-off level for adjusted p-values is for what is accepted as being significant.
 
-- ### What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
-- ### Do you need any normalization step? What would you normalize against? Does DESeq do it?
+  - ### What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?  
+  A q-value is an adjusted p-value and both are better to use in different scenarios. A p-value in general represents a certain result happening just by chance. This is perfectly fine when only comparing a couple groups. This becomes more complicated as there are thousands of groups within groups being compared. When this many comparisons are done, more results are going to be deemed significant just by chance according to their p-value. A q-value takes into consideration the differences between groups and within groups and re-evaluates the p-values so that there are fewer false positives. Since the data used for differential expression analysis is comparing many groups within groups, the q-value is better in this instance.  
 
-- ### What would you do to increase the statistical power of your expression analysis?
 
+  - ### Do you need any normalization step? What would you normalize against? Does DESeq do it?    
+  Normalization is needed for RNA expression analysis, otherwise it is hard to determine if read counts are significant because they truly are being expressed deferentially or if some genes appear to be deferentially expressed simply because of the quality and read depth of a particular par of a sequence that has more to do with how RNA is sequenced. However, DEseq-2 does normalization automatically upon entering data into a data-frame and explicitly says **NOT** to try to normalize data before processing it in DEseq-2. In this instance for _paper I_, the reads of RNA taken from _E. faecium_ grown in human serum were normalized against reads of RNA taken from _E. faecium_ grown in BHI medium.  
+
+  - ### What would you do to increase the statistical power of your expression analysis?  
+  There are several ways to improve the statistical power of expression analysis. However not all of these are attainable once the data has been collected, such as increasing the sample size. The most straight forward way to increase this expression analysis for the data already collected is to change the alpha level. This should be done cautiously though as a too restrictive alpha value makes it more likely that a false null hypothesis will fail to be rejected, where as an alpha value that is not restrictive enough makes it more likely to reject a true null hypothesis.
