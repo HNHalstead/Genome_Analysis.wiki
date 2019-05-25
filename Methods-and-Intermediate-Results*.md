@@ -15,7 +15,7 @@
   4.4 QUAST 
 5. Annotation of the combined assembly:    
   5.1 Using _Prokka_ for structural and functional annotation  
-  5.2 Using _eggNog-Mapper_ for functional annotation
+  5.2 Using _eggNog-Mapper_ for functional annotation  
   5.3 _Artemis ART_ and _ACT_ used for Visualization and Synteny
 6. RNA Mapping:  
   6.1 For serum RNA using BWA-MEM and converted to to BAM using SAMtools 
