@@ -126,6 +126,70 @@ These genes in no particular order are  DNA break repair emzyme addA and recN, t
 <br>
 # Prophage Integration
 
+Prophages have been shown to be the distributing agent of antibacterial resistance genes to bacteria(Haaber, 2016). They work by integrating their genetic material into the bacteria in such a way that bacteria replicates the phage's nucleotides as if they were its own. Therefore phage integration is important to investigate for antimicrobial resistant bacteria.
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383230-7426b980-7fd4-11e9-8663-420c160beb62.png)
+
+<br>
+
+The Genome of _E. faecium_ E745 shows that parts of if are from phages.
+
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383268-edbea780-7fd4-11e9-9eb3-e22500d3375d.png)
+
+The genome shows that there are several genes from the prophage that are transposases, attachment sites, and integrases.
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383343-d9c77580-7fd5-11e9-86ad-59f7b392627e.png)
+
+The 7th contig shows a large continuous region of intact prophage within a plasmid.
+
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383445-1e9fdc00-7fd7-11e9-881e-b7141d296fea.png)
+
+Key to the following diagram
+
+<br>
+<br>
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383429-e39da880-7fd6-11e9-9870-68eaa37631cf.png) 
+
+As the prophage region in this plasmid is concentrated in one area, the area of phage DNA can be easily examined more closely.  
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383499-fc5a8e00-7fd7-11e9-8ad7-f08908a17af8.png)
+
+Key to the following Diagram
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383468-86eebd80-7fd7-11e9-91a2-6fe04683a31e.png)
+The 8th contig is almost entirely made up a potential prophage.
+
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383484-bf8e9700-7fd7-11e9-8662-d23c2feb9566.png)  
+
+
+
+
+
+
+
+
+
 
 
  
