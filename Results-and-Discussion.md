@@ -148,7 +148,7 @@ The genome shows that there are several genes from the prophage that are transpo
 
 ![image](https://user-images.githubusercontent.com/47102761/58383343-d9c77580-7fd5-11e9-86ad-59f7b392627e.png)
 
-The 7th contig shows a large continuous region of intact prophage within a plasmid.
+The 7th contig shows a large continuous region of intact prophage within a plasmid. PHAST predicts that this insertion is likely the results of HAGE_Staphy_SPbeta_like_NC_029119.
 
 <br>
 
@@ -163,9 +163,17 @@ Key to the following diagram
 
 ![image](https://user-images.githubusercontent.com/47102761/58383429-e39da880-7fd6-11e9-9870-68eaa37631cf.png) 
 
-As the prophage region in this plasmid is concentrated in one area, the area of phage DNA can be easily examined more closely.  
+As the prophage region in this plasmid is concentrated in one area, the area of phage DNA can be easily examined more closely. This intact prophase appears to code for several different types of gene functions.
 
 <br>
+<br>
+
+<br>
+<br>
+
+![image](https://user-images.githubusercontent.com/47102761/58383468-86eebd80-7fd7-11e9-91a2-6fe04683a31e.png)
+The 8th contig is almost entirely made up a potential prophage. PHAST predicts that this is likely the result of PHAGE_Strept_9874_NC_031023.
+
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383499-fc5a8e00-7fd7-11e9-8ad7-f08908a17af8.png)
@@ -173,15 +181,10 @@ As the prophage region in this plasmid is concentrated in one area, the area of 
 Key to the following Diagram
 
 <br>
-<br>
-
-![image](https://user-images.githubusercontent.com/47102761/58383468-86eebd80-7fd7-11e9-91a2-6fe04683a31e.png)
-The 8th contig is almost entirely made up a potential prophage.
-
-<br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383484-bf8e9700-7fd7-11e9-8662-d23c2feb9566.png)  
 
+This prophage insertion is simpler than the others as it only shows terminases and transferases.
 
 
 
