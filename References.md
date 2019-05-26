@@ -35,6 +35,12 @@
 
 <br>
 
+  <div class="csl-entry">Kanehisa M, Sato Y, Furumichi M, Morishima K, Tanabe M. 2019. New approach for understanding genome variations in KEGG. Nucleic Acids Research 47: D590–D595.</div>
+  <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1093%2Fnar%2Fgky962&amp;rft_id=info%3Apmid%2F30321428&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=New%20approach%20for%20understanding%20genome%20variations%20in%20KEGG&amp;rft.jtitle=Nucleic%20Acids%20Research&amp;rft.stitle=Nucleic%20Acids%20Res.&amp;rft.volume=47&amp;rft.issue=D1&amp;rft.aufirst=Minoru&amp;rft.aulast=Kanehisa&amp;rft.au=Minoru%20Kanehisa&amp;rft.au=Yoko%20Sato&amp;rft.au=Miho%20Furumichi&amp;rft.au=Kanae%20Morishima&amp;rft.au=Mao%20Tanabe&amp;rft.date=2019-01-08&amp;rft.pages=D590-D595&amp;rft.spage=D590&amp;rft.epage=D595&amp;rft.issn=1362-4962&amp;rft.language=eng"></span>
+</div>
+
+<br>
+
   <div class="csl-entry" style="margin-bottom: 1em;">Koren S, Walenz BP, Berlin K, Miller JR, Bergman NH, Phillippy AM. 2017. Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. Genome Research 27: 722–736.</div>
   <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1101%2Fgr.215087.116&amp;rft_id=info%3Apmid%2F28298431&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Canu%3A%20scalable%20and%20accurate%20long-read%20assembly%20via%20adaptive%20k-mer%20weighting%20and%20repeat%20separation&amp;rft.jtitle=Genome%20Research&amp;rft.stitle=Genome%20Res.&amp;rft.volume=27&amp;rft.issue=5&amp;rft.aufirst=Sergey&amp;rft.aulast=Koren&amp;rft.au=Sergey%20Koren&amp;rft.au=Brian%20P.%20Walenz&amp;rft.au=Konstantin%20Berlin&amp;rft.au=Jason%20R.%20Miller&amp;rft.au=Nicholas%20H.%20Bergman&amp;rft.au=Adam%20M.%20Phillippy&amp;rft.date=2017-05-01&amp;rft.pages=722-736&amp;rft.spage=722&amp;rft.epage=736&amp;rft.issn=1088-9051%2C%201549-5469&amp;rft.language=en"></span>
 
