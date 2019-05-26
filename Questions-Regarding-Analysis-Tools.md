@@ -88,8 +88,10 @@ A major difference between mapping RNA for prokaryotic and eukaryotic projects a
 
 - ### How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
 
-- ### What do you interpret from your reads coverage differences across the genome?
-- ### Do you see big differences between replicates?  
+- ### What do you interpret from your reads coverage differences across the genome?  
+
+- ### Do you see big differences between replicates?    
+  At this stage there is not a huge difference between replicates, however there is a noticeable difference between replicate read counts as can be seen with DEseq2 PCA analysis. 
 
 <br>
 
@@ -119,9 +121,14 @@ VCF files have the followinginf format below a header : #CHROM, POS, ID, REF, AL
 - ### How are these variants distributed along the genome?  
 
 ## Read counting (HTSeq) Questions To think about:
-- ### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+- ### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?  
 
-- ### In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?  
+  This is a somewhat tricky question to answer as this data is normalized by DEseq2 as the first step of analysis so in this case the counts are in a bell curve. Some genes appear to be more expressed than other simply because the read depth of the RNA was deeper at certain points due to the sequencing technique, making normalization an essential first step. Not all genes are expressed, but this is hard to tell. The cut-off that is commonly used is 10 counts, but this is arbitrary. Genes work differently and have different requirements for expressions. Sometimes a certain threshold needs to be reached before expression can be noticed. 
+
+
+- ### In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?    
+
+  The data doesn't offer enough statistical power for differential expression analysis because there are not enough reads per organism do the comparison. The read counts can still help give an idea of how many organisms are being sequenced as the read counts will likely be grouped by organism in a PCA analysis.
 
 <br>
 
