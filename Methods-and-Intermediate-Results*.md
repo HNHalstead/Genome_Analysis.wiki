@@ -24,7 +24,11 @@
   7.1 Converting _.gbk_ to _.gtf_ with _gbk2gtf.py_  
   7.2 Counting serum RNA reads using _HTseq-count_  
   7.3 Counting BHI RNA reads using _HTseq-count_  
-8. Differential expression using _DEseq2_ 
+8. Differential expression using _DEseq2_   
+9. Interpretation and Other Analysis*  
+
+
+* See _Results and Discussion_ page for the interpretation of DEseq2 and other analysis results.
 
 <br>
 <br>
