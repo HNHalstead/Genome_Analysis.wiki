@@ -9,9 +9,9 @@ adjusted p-value shows the significance of change between two genes while taking
   3. Targets part of one of _E. faecium_'s metabolic pathways that vancomycin does not target as the bacteria already has a "work-around" that let's it still survive in the presence of vancomycin.  
   4. May work against other vancomycin resistant bacteria.  
 
-After identifying genes that are of significance can then be investigated further to see their roll in _E. faecium_ E745's metabolic pathways. The functional annotation that was done with eggNog outputs KEGG numbers with the gene names. This allows for easy visualization of such pathways.  
+After identifying genes that are of significance can then be investigated further to see their roll in _E. faecium_ E745's metabolic pathways. The functional annotation that was done with eggNog outputs KEGG numbers with the gene names. This allows for easy visualization of such pathways(Kanehisa, 2019).  
 
-There are several ways that bacteria can intake genetic material such as with plasmids or prophage integration. Bacterial viruses are able to insert their DNA into the host and replicate as part of the host. This is important to note as other bacteria can then receive the same sequence either as a transferred plasmid or from another prophage of the same type.  PHAST annotates potential regions within contigs that may be from prophages and identifies which ones are likely the cause of that sequence being in the host.
+There are several ways that bacteria can intake genetic material such as with plasmids or prophage integration. Bacterial viruses are able to insert their DNA into the host and replicate as part of the host. This is important to note as other bacteria can then receive the same sequence either as a transferred plasmid or from another prophage of the same type.  PHAST annotates potential regions within contigs that may be from prophages and identifies which ones are likely the cause of that sequence being in the host (Zhou, 2011).
 
 <br>
 <br>  
@@ -126,17 +126,17 @@ These genes in no particular order are  DNA break repair emzyme addA and recN, t
 <br>
 # Prophage Integration
 
-Prophages have been shown to be the distributing agent of antibacterial resistance genes to bacteria(Haaber, 2016). They work by integrating their genetic material into the bacteria in such a way that bacteria replicates the phage's nucleotides as if they were its own. Therefore phage integration is important to investigate for antimicrobial resistant bacteria.
+Prophages have been shown to be the distributing agent of antibacterial resistance genes to bacteria(Haaber, 2016). They work by integrating their genetic material into the bacteria in such a way that bacteria replicates the phage's nucleotides as if they were its own. Therefore phage integration is important to investigate for antimicrobial resistant bacteria. PHAST works to quicky identify potential regions of a bacterial genome that could have been integrated frfom a prophage (Zhou, 2011).
 
 <br>
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383230-7426b980-7fd4-11e9-8663-420c160beb62.png)
 
-<br>
-
 The Genome of _E. faecium_ E745 shows that parts of if are from phages.
 
+<br>
+<br>
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383268-edbea780-7fd4-11e9-9eb3-e22500d3375d.png)
@@ -145,11 +145,14 @@ The genome shows that there are several genes from the prophage that are transpo
 
 <br>
 <br>
+<br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383343-d9c77580-7fd5-11e9-86ad-59f7b392627e.png)
 
 The 7th contig shows a large continuous region of intact prophage within a plasmid. PHAST predicts that this insertion is likely the results of HAGE_Staphy_SPbeta_like_NC_029119.
 
+<br>
+<br>
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383445-1e9fdc00-7fd7-11e9-881e-b7141d296fea.png)
@@ -167,13 +170,14 @@ As the prophage region in this plasmid is concentrated in one area, the area of 
 
 <br>
 <br>
-
 <br>
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383468-86eebd80-7fd7-11e9-91a2-6fe04683a31e.png)
-The 8th contig is almost entirely made up a potential prophage. PHAST predicts that this is likely the result of PHAGE_Strept_9874_NC_031023.
+The 8th contig is almost entirely made up a potential prophage. PHAST predicts that this is likely the result of PHAGE_Strept_9874_NC_031023 and PROPHAGE_Staphy_N315.
 
+<br>
+<br>
 <br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383499-fc5a8e00-7fd7-11e9-8ad7-f08908a17af8.png)
@@ -181,21 +185,29 @@ The 8th contig is almost entirely made up a potential prophage. PHAST predicts t
 Key to the following Diagram
 
 <br>
+<br>
+<br>
 
 ![image](https://user-images.githubusercontent.com/47102761/58383484-bf8e9700-7fd7-11e9-8662-d23c2feb9566.png)  
 
-This prophage insertion is simpler than the others as it only shows terminases and transferases.
+This prophage insertion appears to be simpler than the others as it only shows terminases and transferases. However...
 
+<br>
+<br>
+<br>
 
+![image](https://user-images.githubusercontent.com/47102761/58384450-e6ea6180-7fe1-11e9-9a64-bb820ce777ad.png) 
+The hypothetical genes in this postition could not be annotated, potentially because these have not yet been studied.
 
+<br>
+<br>
+<br>
 
+# Conclusion
+  Antimicrobial resistance is complicated. There are several sources that can help bacteria to avoid succumbing to pharmaceuticals. These elements are often transferable, either in the form of horizontal transfer by plasmid or by infection of a prophage as it integrates itself into the host bacteria. Identifying the types of transferable elements present therefore is just as important as as identifying the genes that play important roles in the survival of antimicrobial resistant bacteria.  
+  Here several genes selected for investigation as being required for growth of vancomycin resistant _E. faecium_ E745 in human serum. This was done by comparing the genes expressed in nutrient rich BHI medium to the less nutrient rich human serum. In addition, the genes were looked at to identify the types of transferable elements present in _E. faecium_.   
+  Further investigation will be needed to narrow down the list of essential genes for _E. faecium_ growth in human serum to find the area that would make the most sense for pharmaceuticals to target. I would also be interesting to look in to the transposable element responsible for those essential genes as well as those that give _E. faecium_ E745 its resistance to vancomycin. 
 
-
-
-
-
-
- 
 
 
 
