@@ -7,7 +7,7 @@
 ## Analysis Overview
 1. Genome assembly of Pac-Bio DNA reads using _Canu_  
 2. Vizualization of Illumina DNA sequences with _FastQC_  
-3. Trimmimg of Illumina reads using _Trimmomatic_  
+3. Trimming of Illumina reads using _Trimmomatic_  
 4. Mapping Illumina reads to Pac-Bio Assembly:  
   4.1 Using _BWA-MEM_ to map    
   4.2 Converting _SAM_ files to _BAM_ using _SAMtools_  
