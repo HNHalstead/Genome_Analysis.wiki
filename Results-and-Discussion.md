@@ -117,13 +117,17 @@ Returning to the table in the above section, there are several genes that have:
   2. A tiny adjusted p-value below 0.05 which indicates that that those genes are significantly likely to not show those log fold changes by chance.  
   3. Been identified in functional annotation such that their pathway can be visualized. 
 
-These genes in no particular order are addA, sefF, rsmH_2, recN, and oatA. 
+These genes in no particular order are  DNA break repair emzyme addA and recN, tRNA methylation enzyme rsmH_2, cell division inhibitor sepF, and O-acetylation of peptidoglycan enzyme oatA which makes the bacterial lysozyme resistant (Kanehisa M, 2019). Lysozyme is naturally produced by the innate immune system so this oatA is a very logical gene to be more highly expressed in human serum. Methylation in bacteria can serve many purposes, such as to mark what genetic material is its own such that it can destroy invading phages. What is most interesting though is that that two of the top genes being expressed are DNA repair enzymes. This would suggest that the DNA is being damaged and therefore is more in need of repair in the human serum than in BHI medium. 
+![image](https://user-images.githubusercontent.com/47102761/58382951-1ba1ed00-7fd1-11e9-829b-94c04854b414.png)  
 
-addA - DNA break repair
-recN - DNA repair
-rsmH_2 - tRNA methylation
-oatA - O-acetylation of peptidoglycan
-sefF - cell division inhibitor
+###### Example result shown by KEGG of recN
+
+<br>
+<br>
+# Prophage Integration
+
+
+
  
 
 
