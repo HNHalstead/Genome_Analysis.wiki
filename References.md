@@ -35,6 +35,12 @@
 
 <br>
 
+<div class="csl-bib-body" style="line-height: 1.35; margin-left: 2em; text-indent:-2em;">
+  <div class="csl-entry">Haaber J, Leisner JJ, Cohn MT, Catalan-Moreno A, Nielsen JB, Westh H, Penadés JR, Ingmer H. 2016. Bacterial viruses enable their host to acquire antibiotic resistance genes from neighbouring cells. Nature Communications 7: 13333.</div>
+  <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1038%2Fncomms13333&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Bacterial%20viruses%20enable%20their%20host%20to%20acquire%20antibiotic%20resistance%20genes%20from%20neighbouring%20cells&amp;rft.jtitle=Nature%20Communications&amp;rft.volume=7&amp;rft.aufirst=Jakob&amp;rft.aulast=Haaber&amp;rft.au=Jakob%20Haaber&amp;rft.au=J%C3%B8rgen%20J.%20Leisner&amp;rft.au=Marianne%20T.%20Cohn&amp;rft.au=Arancha%20Catalan-Moreno&amp;rft.au=Jesper%20B.%20Nielsen&amp;rft.au=Henrik%20Westh&amp;rft.au=Jos%C3%A9%20R.%20Penad%C3%A9s&amp;rft.au=Hanne%20Ingmer&amp;rft.date=2016-11-07&amp;rft.pages=13333&amp;rft.issn=2041-1723&amp;rft.language=en"></span>
+</div>
+
+<br>
   <div class="csl-entry">Kanehisa M, Sato Y, Furumichi M, Morishima K, Tanabe M. 2019. New approach for understanding genome variations in KEGG. Nucleic Acids Research 47: D590–D595.</div>
   <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1093%2Fnar%2Fgky962&amp;rft_id=info%3Apmid%2F30321428&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=New%20approach%20for%20understanding%20genome%20variations%20in%20KEGG&amp;rft.jtitle=Nucleic%20Acids%20Research&amp;rft.stitle=Nucleic%20Acids%20Res.&amp;rft.volume=47&amp;rft.issue=D1&amp;rft.aufirst=Minoru&amp;rft.aulast=Kanehisa&amp;rft.au=Minoru%20Kanehisa&amp;rft.au=Yoko%20Sato&amp;rft.au=Miho%20Furumichi&amp;rft.au=Kanae%20Morishima&amp;rft.au=Mao%20Tanabe&amp;rft.date=2019-01-08&amp;rft.pages=D590-D595&amp;rft.spage=D590&amp;rft.epage=D595&amp;rft.issn=1362-4962&amp;rft.language=eng"></span>
 </div>
