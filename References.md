@@ -78,6 +78,12 @@
 
 <br>
 
+  <div class="csl-entry">VCFv4.2.pdf, 17 Dec 2013. </div>
+  <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Adc&amp;rft.type=attachment&amp;rft.title=VCFv4.2.pdf, 17 DEC 2013 &amp;rft.identifier=https%3A%2F%2Fsamtools.github.io%2Fhts-specs%2FVCFv4.2.pdf"></span>
+</div>
+
+<br>
+
   <div class="csl-entry" style="margin-bottom: 1em;">Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, Sakthikumar S, Cuomo CA, Zeng Q, Wortman J, Young SK, Earl AM. 2014. Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLOS ONE 9: e112963.</div>
   <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1371%2Fjournal.pone.0112963&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Pilon%3A%20An%20Integrated%20Tool%20for%20Comprehensive%20Microbial%20Variant%20Detection%20and%20Genome%20Assembly%20Improvement&amp;rft.jtitle=PLOS%20ONE&amp;rft.stitle=PLOS%20ONE&amp;rft.volume=9&amp;rft.issue=11&amp;rft.aufirst=Bruce%20J.&amp;rft.aulast=Walker&amp;rft.au=Bruce%20J.%20Walker&amp;rft.au=Thomas%20Abeel&amp;rft.au=Terrance%20Shea&amp;rft.au=Margaret%20Priest&amp;rft.au=Amr%20Abouelliel&amp;rft.au=Sharadha%20Sakthikumar&amp;rft.au=Christina%20A.%20Cuomo&amp;rft.au=Qiandong%20Zeng&amp;rft.au=Jennifer%20Wortman&amp;rft.au=Sarah%20K.%20Young&amp;rft.au=Ashlee%20M.%20Earl&amp;rft.date=2014-11-19&amp;rft.pages=e112963&amp;rft.issn=1932-6203&amp;rft.language=en"></span>
 
@@ -89,8 +95,15 @@
 
 <br>
 
+
   <div class="csl-entry" style="margin-bottom: 1em;">Zhong Z, Zhang W, Song Y, Liu W, Xu H, Xi X, Menghe B, Zhang H, Sun Z. 2017. Comparative genomic analysis of the genus Enterococcus. Microbiological Research 196: 95–105.</div>
   <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1016%2Fj.micres.2016.12.009&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Comparative%20genomic%20analysis%20of%20the%20genus%20Enterococcus&amp;rft.jtitle=Microbiological%20Research&amp;rft.stitle=Microbiological%20Research&amp;rft.volume=196&amp;rft.aufirst=Zhi&amp;rft.aulast=Zhong&amp;rft.au=Zhi%20Zhong&amp;rft.au=Wenyi%20Zhang&amp;rft.au=Yuqin%20Song&amp;rft.au=Wenjun%20Liu&amp;rft.au=Haiyan%20Xu&amp;rft.au=Xiaoxia%20Xi&amp;rft.au=Bilige%20Menghe&amp;rft.au=Heping%20Zhang&amp;rft.au=Zhihong%20Sun&amp;rft.date=2017-03-01&amp;rft.pages=95-105&amp;rft.spage=95&amp;rft.epage=105&amp;rft.issn=0944-5013"></span>
+
+<br>
+
+<div class="csl-entry">Zhou Y, Liang Y, Lynch KH, Dennis JJ, Wishart DS. 2011. PHAST: A Fast Phage Search Tool. Nucleic Acids Research 39: W347–W352.</div>
+  <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_id=info%3Adoi%2F10.1093%2Fnar%2Fgkr485&amp;rft_id=info%3Apmid%2F21672955&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=PHAST%3A%20A%20Fast%20Phage%20Search%20Tool&amp;rft.jtitle=Nucleic%20Acids%20Research&amp;rft.stitle=Nucleic%20Acids%20Res&amp;rft.volume=39&amp;rft.issue=Web%20Server%20issue&amp;rft.aufirst=You&amp;rft.aulast=Zhou&amp;rft.au=You%20Zhou&amp;rft.au=Yongjie%20Liang&amp;rft.au=Karlene%20H.%20Lynch&amp;rft.au=Jonathan%20J.%20Dennis&amp;rft.au=David%20S.%20Wishart&amp;rft.date=2011-07-01&amp;rft.pages=W347-W352&amp;rft.spage=W347&amp;rft.epage=W352&amp;rft.issn=0305-1048"></span>
+</div>
 
 <br>
 
@@ -99,7 +112,5 @@
 
 <br>
 
-  <div class="csl-entry">VCFv4.2.pdf, 17 Dec 2013. </div>
-  <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Adc&amp;rft.type=attachment&amp;rft.title=VCFv4.2.pdf, 17 DEC 2013 &amp;rft.identifier=https%3A%2F%2Fsamtools.github.io%2Fhts-specs%2FVCFv4.2.pdf"></span>
-</div></body>
+</body>
 </html>
