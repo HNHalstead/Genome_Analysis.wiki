@@ -7,10 +7,16 @@ adjusted p-value shows the significance of change between two genes while taking
   1. Is transcribed at a significantly higher frequency in serum to show that is it necessary in less enriched environments.  
   2. Targets a pathway that will not interact with human metabolic pathways.  
   3. Targets part of one of _E. faecium_'s metabolic pathways that vancomycin does not target as the bacteria already has a "work-around" that let's it still survive in the presence of vancomycin.  
+  4. May work against other vancomycin resistant bacteria.  
 
+After identifying genes that are of significance can then be investigated further to see their roll in _E. faecium_ E745's metabolic pathways. The functional annotation that was done with eggNog outputs KEGG numbers with the gene names. This allows for easy visualization of such pathways.  
 
+There are several ways that bacteria can intake genetic material such as with plasmids or prophage integration. Bacterial viruses are able to insert their DNA into the host and replicate as part of the host. This is important to note as other bacteria can then receive the same sequence either as a transferred plasmid or from another prophage of the same type.  PHAST annotates potential regions within contigs that may be from prophages and identifies which ones are likely the cause of that sequence being in the host.
 
 <br>
+<br>  
+
+# DEseq2 Interpretation  
 
 ```
 resLFC1 <- lfcShrink(dds, coef="condition_t1_vs_control", type="apeglm")
@@ -37,7 +43,7 @@ Results were ordered by adjusted p-value.
 
 ![image](https://user-images.githubusercontent.com/47102761/58327262-6a178600-7e2f-11e9-95e4-17174efda3a9.png)  
 
-Part of the resulting table from resLFC1 showing the results of comparing T1 to control. resLFC1 will give a result table of log fold changes (LFC) of T(treatment) over C (control). Here a positive LFC means T has higher counts than C. A negative LFC means T has lower counts than C. 
+Part of the resulting table from resLFC1 showing the results of comparing T1 to control. resLFC1 will give a result table of log fold changes (LFC) of T(treatment) over C (control). Here a positive LFC means T has higher counts than C. A negative LFC means T has lower counts than C. The gene names that begin with _IDECOLOH_ are unidentified genes. These were left in the analysis as they are still important to acknowledge when normalizing and for visualizing the overall results. However as the genes were not identified, there is not much else that can be done with those genes without further testing in a lab. Therefore those genes will not be discussed further here.
 
 <br>
 <br>
@@ -100,4 +106,26 @@ plotPCA(pca)
 The X axis shows the principle component that is responsible for the most variance in the data. The split from the points and on the left of the graph are between the control group which was made up of BHI RNA reads and the treatment group which was made up of human serum RNA reads.  
 
 The second principle component, or cause of variation is along the y access. The reads then show variance between reads, which could have been caused by several factors such as different quality reads, unnoticed changes in conditions, etc. The control group shows more variation than the treatment group. This makes sense as the control group was group was grown in enriched conditions while the treatment group was grown in more restrictive conditions. Having more restrictive conditions means that there are less options for nutrient intake so that organisms grown in those conditions are more likely to express the same genes than those grown in an enriched environment. Those grown in an enriched environment do not have to undergo the same selective and environmental pressures to express the same set of genes.
+
+<br>
+<br>
+
+# KEGG Pathyway Visualization
+
+Returning to the table in the above section, there are several genes that have:  
+  1. A positive log fold change which indicates that those genes are more highly expressed in _E. faecium_ E745 in human serum than in BHI medium.  
+  2. A tiny adjusted p-value below 0.05 which indicates that that those genes are significantly likely to not show those log fold changes by chance.  
+  3. Been identified in functional annotation such that their pathway can be visualized. 
+
+These genes in no particular order are addA, sefF, rsmH_2, recN, and oatA. 
+
+addA - DNA break repair
+recN - DNA repair
+rsmH_2 - tRNA methylation
+oatA - O-acetylation of peptidoglycan
+sefF - cell division inhibitor
+ 
+
+
+
  
