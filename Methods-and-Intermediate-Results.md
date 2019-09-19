@@ -225,6 +225,7 @@ art
 ###### Visualization of the structural and functional annotation by prokka. 
 <br>
 <br>
+
 #### 5.3 Using _eggNog-Mapper_ for functional annotation
 An additional annotator was used to create an input file for a pathway mapper.
 
